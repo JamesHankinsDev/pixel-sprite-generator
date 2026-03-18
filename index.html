@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Sprite Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Pixel Sprite Generator</h1>
+      <p class="subtitle">Create pixel art sprites from photos or descriptions</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="photo">From Photo</button>
+      <button class="tab" data-tab="description">From Description</button>
+    </div>
+
+    <main>
+      <!-- Photo Tab -->
+      <section id="photo-tab" class="tab-content active">
+        <div class="upload-area" id="drop-zone">
+          <div class="upload-icon">&#128247;</div>
+          <p>Drag & drop an image here, or click to upload</p>
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </div>
+        <div class="controls">
+          <label>
+            Sprite Size
+            <select id="photo-sprite-size">
+              <option value="8">8 &times; 8</option>
+              <option value="16" selected>16 &times; 16</option>
+              <option value="32">32 &times; 32</option>
+              <option value="64">64 &times; 64</option>
+              <option value="128">128 &times; 128</option>
+            </select>
+          </label>
+          <label>
+            Color Palette
+            <select id="photo-palette">
+              <option value="auto">Auto (from image)</option>
+              <option value="nes">NES</option>
+              <option value="gameboy">Game Boy</option>
+              <option value="pico8">PICO-8</option>
+              <option value="grayscale">Grayscale</option>
+            </select>
+          </label>
+          <label>
+            Max Colors
+            <input type="range" id="photo-max-colors" min="2" max="32" value="16">
+            <span id="photo-max-colors-val">16</span>
+          </label>
+          <label>
+            Dithering
+            <select id="photo-dither">
+              <option value="none">None</option>
+              <option value="floyd">Floyd-Steinberg</option>
+              <option value="ordered">Ordered</option>
+            </select>
+          </label>
+          <label>
+            Outline
+            <input type="checkbox" id="photo-outline">
+          </label>
+        </div>
+      </section>
+
+      <!-- Description Tab -->
+      <section id="description-tab" class="tab-content">
+        <div class="description-input">
+          <textarea id="desc-input" placeholder="Describe your sprite... e.g. 'a red dragon', 'blue wizard with staff', 'green slime monster', 'golden sword'"></textarea>
+          <button id="generate-btn" class="primary-btn">Generate Sprite</button>
+        </div>
+        <div class="controls">
+          <label>
+            Sprite Size
+            <select id="desc-sprite-size">
+              <option value="8">8 &times; 8</option>
+              <option value="16" selected>16 &times; 16</option>
+              <option value="32">32 &times; 32</option>
+              <option value="64">64 &times; 64</option>
+            </select>
+          </label>
+          <label>
+            Style
+            <select id="desc-style">
+              <option value="character">Character</option>
+              <option value="item">Item / Weapon</option>
+              <option value="creature">Creature</option>
+              <option value="tile">Tile / Block</option>
+            </select>
+          </label>
+          <label>
+            Symmetry
+            <select id="desc-symmetry">
+              <option value="vertical" selected>Vertical Mirror</option>
+              <option value="none">None</option>
+              <option value="horizontal">Horizontal Mirror</option>
+              <option value="quad">Quad Mirror</option>
+            </select>
+          </label>
+          <label>
+            Outline
+            <input type="checkbox" id="desc-outline" checked>
+          </label>
+          <button id="randomize-btn" class="secondary-btn">Randomize</button>
+        </div>
+      </section>
+
+      <!-- Output -->
+      <section class="output">
+        <div class="preview-area">
+          <h3>Preview</h3>
+          <div class="canvas-wrapper">
+            <canvas id="preview-canvas" width="256" height="256"></canvas>
+          </div>
+          <div class="zoom-controls">
+            <label>Zoom
+              <input type="range" id="zoom" min="1" max="16" value="8">
+              <span id="zoom-val">8x</span>
+            </label>
+            <label>
+              <input type="checkbox" id="show-grid"> Show Grid
+            </label>
+          </div>
+        </div>
+        <div class="export-area">
+          <h3>Export</h3>
+          <label>
+            Export Scale
+            <select id="export-scale">
+              <option value="1">1x (Original)</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+              <option value="8" selected>8x</option>
+              <option value="16">16x</option>
+            </select>
+          </label>
+          <button id="export-png" class="primary-btn">Download PNG</button>
+          <button id="copy-btn" class="secondary-btn">Copy to Clipboard</button>
+        </div>
+      </section>
+
+      <!-- Sprite Sheet -->
+      <section class="sprite-sheet-section">
+        <h3>Sprite Sheet</h3>
+        <p class="hint">Generate multiple variations and combine them into a sheet.</p>
+        <div class="sheet-controls">
+          <button id="add-to-sheet" class="secondary-btn">Add Current to Sheet</button>
+          <button id="clear-sheet" class="secondary-btn">Clear Sheet</button>
+          <button id="export-sheet" class="primary-btn">Export Sheet</button>
+        </div>
+        <div id="sheet-preview" class="sheet-preview"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="palettes.js"></script>
+  <script src="generator.js"></script>
+  <script src="pixelate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
